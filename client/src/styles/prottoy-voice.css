@@ -1,0 +1,245 @@
+
+/* Override these on a parent (e.g. .prottoy-chat) to match the TeachOS theme. */
+
+.prottoy-voice,
+.prottoy-player {
+  --prottoy-accent: #0f766e;
+  --prottoy-accent-contrast: #ffffff;
+  --prottoy-surface: #ffffff;
+  --prottoy-border: #d6dde3;
+  --prottoy-text: #1f2933;
+  --prottoy-muted: #5b6875;
+  --prottoy-danger: #b42318;
+  color: var(--prottoy-text);
+  font: inherit;
+}
+
+.prottoy-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.prottoy-voice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.prottoy-voice__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.prottoy-voice__langs {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.prottoy-chip {
+  border: 1px solid var(--prottoy-border);
+  background: var(--prottoy-surface);
+  color: var(--prottoy-text);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.prottoy-chip.is-active {
+  background: var(--prottoy-accent);
+  border-color: var(--prottoy-accent);
+  color: var(--prottoy-accent-contrast);
+}
+
+.prottoy-voice__privacy,
+.prottoy-voice__note,
+.prottoy-player__note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--prottoy-muted);
+}
+
+.prottoy-voice__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--prottoy-border);
+  border-radius: 0.75rem;
+  background: var(--prottoy-surface);
+  padding: 0.75rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.prottoy-voice__field:focus-within,
+.prottoy-voice__field.is-listening {
+  border-color: var(--prottoy-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--prottoy-accent) 18%, transparent);
+}
+
+.prottoy-voice__field textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.prottoy-voice__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.prottoy-icon-btn,
+.prottoy-mic {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--prottoy-border);
+  background: var(--prottoy-surface);
+  color: var(--prottoy-text);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.prottoy-mic.is-listening {
+  background: var(--prottoy-danger);
+  border-color: var(--prottoy-danger);
+  color: var(--prottoy-accent-contrast);
+}
+
+.prottoy-mic__pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid var(--prottoy-danger);
+  animation: prottoy-pulse 1.4s ease-out infinite;
+}
+
+@keyframes prottoy-pulse {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+
+.prottoy-send,
+.prottoy-player__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  border: 1px solid var(--prottoy-border);
+  background: var(--prottoy-surface);
+  color: var(--prottoy-text);
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prottoy-send,
+.prottoy-player__btn.is-primary {
+  background: var(--prottoy-accent);
+  border-color: var(--prottoy-accent);
+  color: var(--prottoy-accent-contrast);
+}
+
+.prottoy-voice button:disabled,
+.prottoy-player button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.prottoy-voice button:focus-visible,
+.prottoy-player button:focus-visible,
+.prottoy-player input:focus-visible {
+  outline: 2px solid var(--prottoy-accent);
+  outline-offset: 2px;
+}
+
+.prottoy-voice__status {
+  min-height: 1.25rem;
+}
+
+.prottoy-voice__interim {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--prottoy-muted);
+}
+
+.prottoy-voice__error,
+.prottoy-player__error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--prottoy-danger);
+}
+
+.prottoy-player {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.prottoy-player__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prottoy-player__rate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--prottoy-muted);
+}
+
+.prottoy-player__rate input {
+  width: 7rem;
+  accent-color: var(--prottoy-accent);
+}
+
+.prottoy-player__rate output {
+  min-width: 3rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--prottoy-text);
+}
+
+.prottoy-player__status {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--prottoy-muted);
+}
+
+.prottoy-player__status.is-speaking {
+  color: var(--prottoy-accent);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prottoy-mic__pulse { animation: none; }
+  .prottoy-voice__field { transition: none; }
+}

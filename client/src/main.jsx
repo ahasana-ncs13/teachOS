@@ -5,7 +5,7 @@ import './index.css'
 import App from './App.jsx'
 import { AuthProvider } from './context/AuthContext.jsx'
 import './styles/theme-polish.css'
-
+import './styles/prottoy-voice.css';
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>

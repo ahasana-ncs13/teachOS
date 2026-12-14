@@ -152,6 +152,10 @@ Observed scripts are the source of these commands. There are no `engines` fields
 
 If the browser reports a CORS error, ensure the exact Vite origin (including port) is in `CLIENT_URL`, then restart the API. If health reports 503 or the server logs a Mongo connection error, check `MONGODB_URI`, database network allowlist and credentials. If Firebase setup errors occur, verify all six client config values and enabled sign-in providers. Restart Vite after editing its `.env` because Vite reads environment values at startup. Do not paste credentials into logs or this report.
 
+### Netlify frontend
+
+The Netlify site `https://teachos-edtech.netlify.app` is the frontend origin, not the Express API. Netlify uses `netlify.toml` to run `npm run build`, publish `client/dist`, and serve React Router routes through `index.html`. Set `VITE_API_URL` in Netlify's environment variables to the deployed Express API URL ending in `/api`. On the API host, set `CLIENT_URL` to include `https://teachos-edtech.netlify.app` (and any local development origins), and add `teachos-edtech.netlify.app` to Firebase Authentication's authorized domains. The API URL is not present in this repository and must come from the backend hosting provider.
+
 Available project commands (not executed during this audit):
 
 ```powershell

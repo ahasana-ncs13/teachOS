@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, useNavigate, useSearchParams } from 'react-router-dom'
-import { FiArrowRight, FiBell, FiBookOpen, FiCalendar, FiCheckCircle, FiClock, FiCreditCard, FiDownload, FiExternalLink, FiFileText, FiGrid, FiHelpCircle, FiLogOut, FiMenu, FiPlay, FiSearch, FiSend, FiShield, FiTag, FiUsers, FiX } from 'react-icons/fi'
+import { FiArrowRight, FiBell, FiBookOpen, FiCalendar, FiCheckCircle, FiClock, FiCpu, FiCreditCard, FiDownload, FiExternalLink, FiFileText, FiGrid, FiHelpCircle, FiLogOut, FiMenu, FiPlay, FiSearch, FiSend, FiShield, FiTag, FiUsers, FiX } from 'react-icons/fi'
 import { useAuth } from '../context/useAuth'
 import NotificationCenter from '../components/NotificationCenter'
 import { api } from '../lib/api'
 import StripePaymentFlow from '../components/StripePaymentFlow'
 import '../styles/student-portal.css'
+import '../styles/jarvis.css'
 
 const money = (amount) => `৳${Number(amount || 0).toLocaleString('en-BD', { maximumFractionDigits: 2 })}`
 const emptyList = []
@@ -17,12 +18,13 @@ const isPastDue = (assignment) => Boolean(assignment.dueDate && new Date(/^\d{4}
 const paymentMessages = {
   cancelled: 'Stripe Checkout was cancelled. No payment was recorded.',
 }
-function StudentLayout({ title, description, children }) {
+export function StudentLayout({ title, description, children }) {
   const { user, signOut } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const name = personName(user)
   const links = [
     { to: '/student', label: 'Dashboard', icon: FiGrid, end: true },
+    { to: '/student/prottoy', label: 'PROTTOY AI', icon: FiCpu },
     { to: '/student/classes', label: 'My Classes', icon: FiBookOpen },
     { to: '/student/attendance', label: 'Attendance', icon: FiCheckCircle },
     { to: '/student/assignments', label: 'Assignments', icon: FiFileText },
@@ -236,6 +238,16 @@ export function StudentDashboard() {
   return <StudentLayout title={`Welcome back, ${name}`} description="Continue your courses and stay up to date with your teachers.">
     <StudentStatus error={error || catalogError || actionError || announcementsError} notice={notice} onRetry={refresh} />
     {loading ? <div className="student-state" role="status">Loading your learning dashboard...</div> : <>
+      <section className="jarvis-banner-card" aria-label="PROTTOY AI study companion">
+        <div className="jarvis-banner-copy">
+          <span className="jarvis-avatar" aria-hidden="true"><FiCpu /></span>
+          <div>
+            <h2>PROTTOY AI — Personal Learning Companion</h2>
+            <p>Ask what to study today, review your backlog, or start a focused study session.</p>
+          </div>
+        </div>
+        <Link className="student-primary-button" to="/student/prottoy">Open PROTTOY AI <FiArrowRight style={{ marginLeft: 6 }} /></Link>
+      </section>
       <div className="student-learning-dashboard">
         <div className="student-learning-main">
           <section className="student-featured-course" aria-label="Continue your course">

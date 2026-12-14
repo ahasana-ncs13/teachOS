@@ -18,6 +18,7 @@ import AdminSettings from './pages/admin/AdminSettings'
 import ErrorPage from './pages/ErrorPage'
 import ErrorBoundary from './components/ErrorBoundary'
 import { StudentAssignments, StudentAttendance, StudentClasses, StudentDashboard, StudentPayments } from './pages/StudentPortal'
+import JarvisPage from './pages/JarvisPage'
 import StudentLearningPage from './pages/StudentLearningPage'
 import { PaymentSuccess } from './pages/PaymentSuccess'
 import BkashReturn from './pages/BkashReturn'
@@ -34,6 +35,8 @@ function App() {
         <Route path="/privacy-policy" element={<LegalPage document="privacy" />} />
         <Route path="/dashboard" element={<ProtectedRoute role="teacher"><Dashboard /></ProtectedRoute>} />
         <Route path="/student" element={<ProtectedRoute role="student"><StudentDashboard /></ProtectedRoute>} />
+        <Route path="/student/prottoy" element={<ProtectedRoute role="student"><JarvisPage /></ProtectedRoute>} />
+        <Route path="/student/jarvis" element={<ProtectedRoute role="student"><JarvisPage /></ProtectedRoute>} />
         <Route path="/student/course/:listingId/learn" element={<ProtectedRoute role="student"><StudentLearningPage /></ProtectedRoute>} />
         <Route path="/student/classes" element={<ProtectedRoute role="student"><StudentClasses /></ProtectedRoute>} />
         <Route path="/student/attendance" element={<ProtectedRoute role="student"><StudentAttendance /></ProtectedRoute>} />

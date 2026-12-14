@@ -134,7 +134,7 @@ app.use('/api', async (request, response, next) => {
   }
 })
 
-const collections = ['users', 'teacherDashboards', 'classes', 'students', 'attendanceRecords', 'lessonSessions', 'payments', 'payoutRequests', 'messages', 'officeHours', 'resources', 'notifications', 'platforms', 'auditLogs', 'courses', 'listings', 'studentEnrollments', 'assignments', 'assignmentSubmissions', 'studentPayments', 'studentLessonProgress', 'studentCourseCompletions', 'bkashPayments', 'stripePayments', 'courseModules', 'courseLessons', 'liveSessions', 'sessionAttendance', 'teacherSubscriptionInvoices', 'teacherSubscriptionPayments', 'googleMeetOAuthStates', 'revenueTransactions', 'teacherWallets', 'monthlyAdminSettlements', 'adminCommissionLedgers', 'teacherPendingLedgers', 'teacherAvailableLedgers', 'platformRevenues']
+const collections = ['users', 'teacherDashboards', 'classes', 'students', 'attendanceRecords', 'lessonSessions', 'payments', 'payoutRequests', 'messages', 'officeHours', 'resources', 'notifications', 'platforms', 'auditLogs', 'courses', 'listings', 'studentEnrollments', 'assignments', 'assignmentSubmissions', 'studentPayments', 'studentLessonProgress', 'studentCourseCompletions', 'bkashPayments', 'stripePayments', 'courseModules', 'courseLessons', 'liveSessions', 'sessionAttendance', 'teacherSubscriptionInvoices', 'teacherSubscriptionPayments', 'googleMeetOAuthStates', 'revenueTransactions', 'teacherWallets', 'monthlyAdminSettlements', 'adminCommissionLedgers', 'teacherPendingLedgers', 'teacherAvailableLedgers', 'platformRevenues', 'studentStudyPreferences', 'studyPlans', 'studyTasks', 'studySessions', 'studentWeakTopics', 'studyReminders', 'courseResources', 'courseResourceChunks', 'aiConversations', 'teacherQuizDrafts']
 
 async function ensureTeacherData(uid) {
   const database = getDatabase()
@@ -1277,6 +1277,28 @@ connectDatabase()
      database.collection('teacherAvailableLedgers').createIndex({ teacherUid: 1, createdAt: -1 }),
      database.collection('teacherAvailableLedgers').createIndex({ revenueTransactionId: 1 }),
      ...['messages', 'officeHours', 'resources'].map((name) => database.collection(name).createIndex({ uid: 1, createdAt: -1 })),
+     database.collection('studentStudyPreferences').createIndex({ studentUid: 1 }, { unique: true }),
+     database.collection('studyPlans').createIndex({ studentUid: 1, date: 1, planType: 1 }),
+     database.collection('studyTasks').createIndex({ studentUid: 1, status: 1, dueDate: 1 }),
+     database.collection('studyTasks').createIndex({ studentUid: 1, listingId: 1, lessonId: 1, assignmentId: 1, status: 1 }),
+     database.collection('studyTasks').createIndex({ studentUid: 1, priorityScore: -1 }),
+     database.collection('studySessions').createIndex({ studentUid: 1, startedAt: -1 }),
+     database.collection('studySessions').createIndex({ studentUid: 1, listingId: 1, lessonId: 1, taskId: 1, status: 1 }),
+     database.collection('studySessions').createIndex(
+       { studentUid: 1 },
+       { unique: true, partialFilterExpression: { status: { $in: ['active', 'paused'] } } },
+     ),
+     database.collection('studentWeakTopics').createIndex({ studentUid: 1, listingId: 1, topic: 1, status: 1 }),
+     database.collection('studentWeakTopics').createIndex({ studentUid: 1, severity: -1 }),
+     database.collection('studyReminders').createIndex({ studentUid: 1, status: 1, scheduledFor: 1 }),
+     database.collection('studyReminders').createIndex({ dedupeKey: 1 }, { unique: true }),
+     database.collection('courseResources').createIndex({ listingId: 1, status: 1 }),
+     database.collection('courseResources').createIndex({ teacherUid: 1, createdAt: -1 }),
+     database.collection('courseResourceChunks').createIndex({ listingId: 1, resourceId: 1, lessonId: 1, status: 1 }),
+     database.collection('courseResourceChunks').createIndex({ listingId: 1, status: 1, chunkIndex: 1 }),
+     database.collection('aiConversations').createIndex({ studentUid: 1, listingId: 1, conversationType: 1, status: 1, updatedAt: -1 }),
+     database.collection('aiConversations').createIndex({ studentUid: 1, updatedAt: -1 }),
+     database.collection('teacherQuizDrafts').createIndex({ teacherUid: 1, listingId: 1, status: 1 }),
    ])
    databaseReady = true
    startSettlementScheduler(database)

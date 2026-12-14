@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { FiArrowRight, FiBell, FiBookOpen, FiBriefcase, FiCheck, FiChevronDown, FiChevronLeft, FiChevronRight, FiCode, FiGlobe, FiGrid, FiLogOut, FiMapPin, FiMenu, FiMonitor, FiPlus, FiSearch, FiShield, FiStar, FiTag, FiUser, FiUsers, FiX } from 'react-icons/fi'
+import { FiArrowRight, FiBarChart2, FiBell, FiBookOpen, FiBriefcase, FiCalendar, FiCheck, FiChevronDown, FiChevronLeft, FiChevronRight, FiCode, FiGlobe, FiGrid, FiLogOut, FiMapPin, FiMenu, FiMonitor, FiPlay, FiPlus, FiSearch, FiShield, FiStar, FiTag, FiUser, FiUsers, FiX } from 'react-icons/fi'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { api } from '../lib/api'
@@ -229,6 +229,7 @@ function Home() {
       </section>
 
       <section className="stat-strip" aria-label="TeachOS features">{[['Public listings', 'Browse published courses', <FiBookOpen key="courses" />], ['Teacher workspace', 'Classes and attendance', <FiShield key="teachers" />], ['Transparent pricing', 'Course fees shown in taka', <FiTag key="pricing" />], ['Online classes', 'Learn from anywhere', <FiGlobe key="modes" />]].map(([value, label, icon]) => <div key={label}><span>{icon}</span><div><b>{value}</b><small>{label}</small></div></div>)}</section>
+      <ProductStory onExplore={scrollToListings} onTeacher={handleCreateListing} />
       <CategorySection selected={category} onSelect={applyCategory} />
       <section className="home-section" id="listings">
         <SectionIntro eyebrow="Live from TeachOS" title="Featured courses & batches" copy="Browse published online courses from TeachOS teachers. Course search matches course and teacher information." link="Clear filters" onLink={() => { setListingPage(1); setCategory(''); setLocation(''); setSearchTerm('') }} />
@@ -259,6 +260,37 @@ function Home() {
       onAlreadyEnrolled={(msg) => { setStripeListing(null); setEnrollNotice(msg) }}
     />}
   </div>
+}
+
+function ProductStory({ onExplore, onTeacher }) {
+  return <section className="product-story" aria-labelledby="product-story-title">
+    <div className="product-story-copy">
+      <span className="section-kicker">Built for the full learning journey</span>
+      <h2 id="product-story-title">One calm, connected home for learning.</h2>
+      <p>TeachOS makes the hard parts of education feel simple: discover the right course, keep every class organised, and give educators a clear view of their impact.</p>
+      <div className="story-steps">
+        <article><span>01</span><div><b>Discover with confidence</b><p>Compare course details, schedules, teachers, and transparent fees before enrolling.</p></div></article>
+        <article><span>02</span><div><b>Learn with momentum</b><p>Keep lessons, assignments, attendance, and upcoming live classes in one place.</p></div></article>
+        <article><span>03</span><div><b>Teach with clarity</b><p>Publish batches and track enrolments, engagement, attendance, and earnings.</p></div></article>
+      </div>
+      <div className="story-actions"><button className="home-primary" type="button" onClick={onExplore}>Explore courses <FiArrowRight /></button><button className="story-link" type="button" onClick={onTeacher}>For educators <FiBriefcase /></button></div>
+    </div>
+    <div className="story-product" aria-label="TeachOS workspace preview">
+      <div className="story-window">
+        <div className="story-window-bar"><span /><span /><span /><b>TeachOS workspace</b><i>Live</i></div>
+        <div className="story-window-body">
+          <aside><strong>TO</strong><span className="active"><FiGrid /></span><span><FiBookOpen /></span><span><FiCalendar /></span><span><FiBarChart2 /></span></aside>
+          <div className="story-dashboard">
+            <div className="story-dashboard-head"><div><small>WELCOME BACK</small><h3>Good morning, Amina</h3></div><span><FiBell /></span></div>
+            <div className="story-course-card"><div><span>ACTIVE COURSE</span><b>HSC Higher Math</b><small>12 of 18 lessons completed</small><div className="story-progress"><i /></div></div><button type="button" tabIndex="-1"><FiPlay /></button></div>
+            <div className="story-mini-grid"><article><FiCalendar /><small>Next live class</small><b>Today, 7:30 PM</b></article><article><FiBarChart2 /><small>Attendance</small><b>94% this month</b></article></div>
+          </div>
+        </div>
+      </div>
+      <div className="story-float story-float-top"><span><FiCheck /></span><div><small>Assignment submitted</small><b>Physics problem set</b></div></div>
+      <div className="story-float story-float-bottom"><span><FiUsers /></span><div><small>Teacher view</small><b>32 learners active</b></div></div>
+    </div>
+  </section>
 }
 
 function SearchPanel({ searchTerm, setSearchTerm, category, setCategory, location, setLocation, submitSearch }) {
