@@ -4,12 +4,17 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { api } from '../lib/api'
 import StripePaymentFlow from '../components/StripePaymentFlow'
+import heroStudentLearning from '../assets/hero-student-learning.jpg'
+import heroOnlineMath from '../assets/hero-online-math.jpg'
+import heroLiveTeacher from '../assets/hero-live-teacher.jpg'
+import heroImpactReport from '../assets/hero-impact-report.jpg'
 import '../styles/home.css'
 
 const slides = [
-  { eyebrow: 'Enrollment open · 2026', title: <>Learn from the best teachers, <span>wherever you are.</span></>, copy: 'Discover focused online courses and verified mentors. Find a live learning path that works for your goals.', cta: 'Explore online courses', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85', label: 'Live online classes and direct mentorship' },
-  { eyebrow: 'One connected learning space', title: <>One platform for every <span>online course.</span></>, copy: 'From board examinations to tech bootcamps, find online courses and live cohorts in one learning workspace.', cta: 'Browse all courses', image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85', label: 'Online learning, wherever you are' },
-  { eyebrow: 'Quality-first learning', title: <>Every student deserves <span>the right teacher.</span></>, copy: 'Compare schedules, fees, and verified instructors to choose learning that works for you.', cta: 'Find your teacher', image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=85', label: 'One-to-one & small group batches' },
+  { eyebrow: 'Enrollment open · 2026', title: <>Learn from the best teachers, <span>wherever you are.</span></>, copy: 'Discover focused online courses and verified mentors. Find a live learning path that works for your goals.', cta: 'Explore online courses', image: heroStudentLearning, label: 'Live online classes and direct mentorship' },
+  { eyebrow: 'One connected learning space', title: <>One platform for every <span>online course.</span></>, copy: 'From board examinations to tech bootcamps, find online courses and live cohorts in one learning workspace.', cta: 'Browse all courses', image: heroOnlineMath, label: 'Online learning, wherever you are' },
+  { eyebrow: 'Learn with TeachOS', title: <>Every student deserves <span>the right teacher.</span></>, copy: 'Compare schedules, fees, and verified instructors to choose learning that works for you.', cta: 'Find your teacher', image: heroLiveTeacher, label: 'One-to-one & small group batches' },
+  { eyebrow: 'Transparent learning results', title: <>See every <span>step of progress.</span></>, copy: 'Track learning outcomes, class activity, and growth with a clear TeachOS progress view.', cta: 'Explore learning tools', image: heroImpactReport, label: 'Institutional impact & growth reports' },
 ]
 
 const categories = [
@@ -222,7 +227,10 @@ function Home() {
       <section className="home-hero">
         <div className="hero-panel">
           <div className="hero-copy"><span className="home-kicker"><i /> {current.eyebrow}</span><h1>{current.title}</h1><p>{current.copy}</p><div className="hero-actions"><a className="home-primary" href="#listings">{current.cta} <FiArrowRight /></a><Link className="home-secondary" to="/register"><FiBriefcase /> Become a teacher</Link></div></div>
-          <div className="hero-image"><img src={current.image} alt="Students learning together in a focused academic setting" /><div><span><FiCheck /> {current.label}</span><b>TeachOS verified faculty system</b></div></div>
+          <div className="hero-image hero-gallery">
+            <img className="hero-main-image" src={current.image} alt="Bangladeshi students attending an online learning session" />
+            <div><span><FiCheck /> {current.label}</span><b>TeachOS verified faculty system</b></div>
+          </div>
           <div className="hero-controls"><div className="dots">{slides.map((item, index) => <button type="button" key={item.eyebrow} className={index === slide ? 'selected' : ''} onClick={() => setSlide(index)} aria-label={`Go to slide ${index + 1}`} aria-pressed={index === slide} />)}</div><button type="button" onClick={() => moveSlide(-1)} aria-label="Previous slide"><FiChevronLeft /></button><button type="button" onClick={() => moveSlide(1)} aria-label="Next slide"><FiChevronRight /></button></div>
         </div>
         <SearchPanel searchTerm={searchTerm} setSearchTerm={updateSearchTerm} category={category} setCategory={updateCategory} location={location} setLocation={setLocation} submitSearch={submitSearch} />
