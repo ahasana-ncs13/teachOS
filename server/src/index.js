@@ -1311,3 +1311,4 @@ process.on('SIGINT', async () => {
   await closeDatabase()
   process.exit(0)
 })
+  
